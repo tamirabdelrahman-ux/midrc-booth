@@ -73,6 +73,8 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
 .dvh .back{appearance:none;flex:none;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;min-height:44px;padding:0 16px;border-radius:999px;font:500 15px var(--en);cursor:pointer}
 .dvh #dvt{text-align:right;opacity:.85;font-size:14px}
 .dvs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px max(24px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;align-items:center}
+.dvc{width:100%;max-width:1100px;background:var(--bg);border-radius:12px;border-bottom:5px solid var(--gold);padding:22px 18px;text-align:center}
+.dvc p{margin:0 0 14px;font-size:18px;color:var(--green);font-weight:500}
 .dvs img{display:block;width:100%;max-width:1100px;height:auto;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 .ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column}
 .ov.on{display:flex}
@@ -81,6 +83,7 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
 .ovh .tl{height:64px;width:auto;max-width:46%;object-fit:contain}
 .ovh .sep{width:1px;align-self:stretch;background:#e4dccb;margin:4px 0}
 .ovh .pl{display:flex;align-items:center;gap:10px;min-width:0}
+.ovh .hl.many{flex-wrap:wrap;row-gap:8px}.ovh .hl.many .sep{display:none}.ovh .hl.many .tl{margin:0 auto;transform:translateX(28px);max-width:70%}.ovh .hl.many .pl{flex-basis:100%;justify-content:space-evenly;gap:6px}.ovh .hl.many .pl img{height:38px;max-width:18%}.ovh .hl.many .pl img:first-child:nth-last-child(-n+3),.ovh .hl.many .pl img:first-child:nth-last-child(-n+3)~img{height:44px;max-width:36%}
 .ovh .pl img{height:46px;width:auto;max-width:100px;object-fit:contain}
 .ovh .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ovh h3{font-size:20px;flex:1}
@@ -94,7 +97,7 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
 .deck{max-width:560px;margin:18px auto 0}
 .deck h4{font:600 20px var(--en);color:var(--green);margin:0 0 10px}
 .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.slide.one{flex:1 1 100%}.slide .btn{margin-top:12px}.slide .btn[aria-disabled]{opacity:.55;pointer-events:none}
+.slide.one{flex:1 1 100%}.slides:has(.one+.one){flex-direction:column;overflow:visible}.slide .btn{margin-top:12px}.slide .btn[aria-disabled]{opacity:.55;pointer-events:none}
 .slide{flex:0 0 86%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:170px}
 .slide span{font-size:13px;color:var(--brown)}
 .slide h5{font:600 18px var(--en);margin:4px 0 6px}
@@ -116,12 +119,12 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
     <div class="card intro">
       <p class="ar fit" lang="ar" dir="rtl">تحالف المدينة المنورة لأبحاث الأمراض المعدية</p>
       <h1 class="fit">Madinah Infectious Diseases Research Consortium</h1>
-      <div class="row"><button class="btn ghost sm" id="moreBtn">Read more</button></div>
+      <div class="row" hidden><button class="btn ghost sm" id="moreBtn">Read more</button></div>
     </div>
   </section>
 
   <section class="sec">
-    <h2>Consortium partners</h2>
+    <h2>Consortium Partners</h2>
     <div class="partners" id="partners"></div>
   </section>
 
@@ -201,7 +204,7 @@ const icons={
  trial:'<rect x="8" y="5" width="18" height="25" rx="2.5" fill="none" stroke="#c9a24a" stroke-width="2.4"/><path d="M13 5V3h8v2" fill="none" stroke="#c9a24a" stroke-width="2.4"/><path d="M12.5 18l3.2 3.2 6-6.5" fill="none" stroke="#c9a24a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const themes=[
- {n:'MANAR',f:'manar',i:'shield',t:'One Health Surveillance'},
+ {n:'MANAR',f:'manar',i:'shield',t:'One Health Surveillance',p:[['health-cluster','Madinah Health Cluster'],['kfshrc','King Faisal Specialist Hospital & Research Centre'],['fakeeh','Fakeeh Care Group'],['national-guard','Prince Mohammed bin Abdulaziz Hospital (Ministry of National Guard Health Affairs)'],['armed-forces','Prince Sultan Armed Forces Hospital']],poster:'posters/manar.webp',pres:[{title:'MANAR AI-Powered Surveillance Platform',deck:{d:'decks/manar-platform',n:5}},{title:'MANAR AMR Surveillance',lead:'Dr Jawharah Alhazmi, Madinah Health Cluster',deck:{d:'decks/manar-amr',n:4}},{title:'MANAR Viral Respiratory Surveillance',lead:'Dr Adel Al Harbi, Madinah Regional Laboratory, Madinah Health Cluster',deck:{d:'decks/manar-resp',n:4}}]},
  {n:'SANAD',f:'sanad',i:'link',t:'Microbial Biobank',deck:{d:'decks/sanad',n:7},lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',poster:'posters/sanad.webp',p:[['kfshrc','King Faisal Specialist Hospital & Research Centre'],['taibah','Taibah University']]},
  {n:'MadinahVax',f:'madinahvax',i:'vial',t:'Vaccine Discovery'},
  {n:'MAHARA',f:'mahara',i:'cap',t:'Digital Health and AI'},
@@ -241,10 +244,11 @@ if(document.fonts){document.fonts.ready.then(fitAll);document.fonts.addEventList
 
 const ov=document.getElementById('ov'),sl=document.getElementById('slides');let last=null;
 const open=k=>{const t=themes[k];last=document.activeElement;
- document.getElementById('ovt').innerHTML=`<span class="vh">${esc(t.n)}</span><img class="tl" src="logos/${t.f}.webp" alt="">`+(t.p&&t.p.length?`<span class="sep" aria-hidden="true"></span><span class="pl">${t.p.map(([f,n])=>`<img src="logos/${f}.webp" alt="${esc(n)}">`).join('')}</span>`:'');
+ document.getElementById('ovt').classList.toggle('many',!!(t.p&&t.p.length));document.getElementById('ovt').innerHTML=`<span class="vh">${esc(t.n)}</span><img class="tl" src="logos/${t.f}.webp" alt="">`+(t.p&&t.p.length?`<span class="sep" aria-hidden="true"></span><span class="pl">${t.p.map(([f,n])=>`<img src="logos/${f}.webp" alt="${esc(n)}">`).join('')}</span>`:'');
  const pe=document.getElementById('poster');pe.classList.toggle('pimg',!!t.poster);
  if(t.poster){pe.innerHTML=`<a href="${t.poster}" target="_blank" rel="noopener" aria-label="Open the ${esc(t.n)} poster full size"><img src="${t.poster}" width="1600" height="2057" alt="${esc(t.n)} poster: ${esc(t.t)}"></a>`}else pe.innerHTML=`<svg viewBox="0 0 34 34" width="56" height="56" aria-hidden="true">${icons[t.i]}</svg><div><h4>${esc(t.n)}</h4><p>${esc(t.t)}</p></div><p>MIDRC · Madinah Infectious Diseases Research Consortium</p>`;
- sl.innerHTML=`<div class="slide one"><h5>${esc(t.n)} ${esc(t.t)}</h5><p>${t.lead?'Led by '+esc(t.lead):'Presentation'}</p>`+(t.deck?`<button class="btn" type="button" id="dvopen">View presentation</button>`:`<span class="btn ghost" aria-disabled="true">Coming soon</span>`)+`</div>`;
+ const pres=t.pres||[{title:t.n+' '+t.t,lead:t.lead,deck:t.deck}];
+ sl.innerHTML=pres.map((p,i)=>`<div class="slide one"><h5>${esc(p.title)}</h5><p>${p.lead?'Led by '+esc(p.lead):'Presentation'}</p>`+(p.deck?`<button class="btn dvopen" type="button" data-i="${i}">View presentation</button>`:`<span class="btn ghost" aria-disabled="true">Coming soon</span>`)+`</div>`).join('');
  sl.scrollLeft=0;ov.classList.add('on');document.body.style.overflow='hidden';document.getElementById('x').focus();
  try{history.replaceState(null,'','#'+t.n.toLowerCase())}catch(e){}};
 const close=()=>{ov.classList.remove('on');document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}last&&last.focus()};
@@ -261,14 +265,14 @@ document.getElementById('moreBtn').addEventListener('click',abOpen);
 document.getElementById('abx').addEventListener('click',abClose);
 document.getElementById('abBack').addEventListener('click',abClose);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ab.classList.contains('on'))abClose()});
-if(location.hash==='#about')abOpen();
+
 const dv=document.getElementById('dv'),dvs=document.getElementById('dvs');
-const dvOpen=t=>{document.getElementById('dvt').textContent=t.n+' '+t.t;document.getElementById('dvb').textContent='Back to '+t.n;
- dvs.innerHTML=Array.from({length:t.deck.n},(_,i)=>`<img src="${t.deck.d}/${i+1}.webp" width="1921" height="1080" alt="${esc(t.n)} slide ${i+1} of ${t.deck.n}" ${i>1?'loading="lazy"':''}>`).join('');
+let dvLast=null;const dvOpen=(t,p)=>{document.getElementById('dvt').textContent=p.title;document.getElementById('dvb').textContent='Back to '+t.n;t={n:t.n,deck:p.deck};
+ dvs.innerHTML=Array.from({length:t.deck.n},(_,i)=>`<img src="${t.deck.d}/${i+1}.webp" width="1921" height="1080" alt="${esc(t.n)} slide ${i+1} of ${t.deck.n}" ${i>1?'loading="lazy"':''}>`).join('')+`<div class="dvc"><p>For further information or enquiries, please contact us.</p><a class="btn contact" href="${document.getElementById('contactBtn').href}" target="_blank" rel="noopener">Contact MIDRC</a></div>`;
  dv.classList.add('on');dvs.scrollTop=0;document.getElementById('dvx').focus()};
-const dvClose=()=>{dv.classList.remove('on');const b=document.getElementById('dvopen');b&&b.focus()};
+const dvClose=()=>{dv.classList.remove('on');dvLast&&dvLast.focus()};
 document.getElementById('dvx').addEventListener('click',dvClose);
-sl.addEventListener('click',e=>{if(e.target.closest('#dvopen')){const t=themes.find(x=>x.n===document.querySelector('#ovt .vh').textContent);t&&t.deck&&dvOpen(t)}});
+sl.addEventListener('click',e=>{const b=e.target.closest('.dvopen');if(b){const t=themes.find(x=>x.n===document.querySelector('#ovt .vh').textContent);const pres=t&&(t.pres||[{title:t.n+' '+t.t,deck:t.deck}]);const p=pres&&pres[+b.dataset.i];if(p&&p.deck){dvLast=b;dvOpen(t,p)}}});
 document.addEventListener('keydown',e=>{if(!dv.classList.contains('on'))return;if(e.key==='Escape'){e.stopImmediatePropagation();dvClose()}},true);
 
 
