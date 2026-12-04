@@ -145,7 +145,7 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
   <div class="ovb">
     <div class="poster" id="poster"></div>
     <div class="deck">
-      <h4>Presentation</h4>
+      <h4 id="presh">Presentation</h4>
       <div class="slides" id="slides"></div>
     </div>
   </div>
@@ -204,12 +204,12 @@ const icons={
  trial:'<rect x="8" y="5" width="18" height="25" rx="2.5" fill="none" stroke="#c9a24a" stroke-width="2.4"/><path d="M13 5V3h8v2" fill="none" stroke="#c9a24a" stroke-width="2.4"/><path d="M12.5 18l3.2 3.2 6-6.5" fill="none" stroke="#c9a24a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const themes=[
- {n:'MANAR',f:'manar',i:'shield',t:'One Health Surveillance',p:[['health-cluster','Madinah Health Cluster'],['kfshrc','King Faisal Specialist Hospital & Research Centre'],['fakeeh','Fakeeh Care Group'],['national-guard','Prince Mohammed bin Abdulaziz Hospital (Ministry of National Guard Health Affairs)'],['armed-forces','Prince Sultan Armed Forces Hospital']],poster:'posters/manar.webp',pres:[{title:'MANAR AI-Powered Surveillance Platform',deck:{d:'decks/manar-platform',n:5}},{title:'MANAR AMR Surveillance',lead:'Dr Jawharah Alhazmi, Madinah Health Cluster',deck:{d:'decks/manar-amr',n:4}},{title:'MANAR Viral Respiratory Surveillance',lead:'Dr Adel Al Harbi, Madinah Regional Laboratory, Madinah Health Cluster',deck:{d:'decks/manar-resp',n:4}}]},
+ {n:'MANAR',f:'manar',i:'shield',t:'One Health Surveillance',p:[['health-cluster','Madinah Health Cluster'],['kfshrc','King Faisal Specialist Hospital & Research Centre'],['fakeeh','Fakeeh Care Group'],['national-guard','Prince Mohammed bin Abdulaziz Hospital (Ministry of National Guard Health Affairs)'],['armed-forces','Prince Sultan Armed Forces Hospital']],poster:'posters/manar.webp',pres:[{title:'MANAR AI-Powered Surveillance Platform',lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',deck:{d:'decks/manar-platform',n:5}},{title:'MANAR AMR Surveillance',lead:'Dr Jawharah Alhazmi, Madinah Health Cluster',deck:{d:'decks/manar-amr',n:4}},{title:'MANAR Viral Respiratory Surveillance',lead:'Dr Adel Al Harbi, Madinah Regional Laboratory, Madinah Health Cluster',deck:{d:'decks/manar-resp',n:4}}]},
  {n:'SANAD',f:'sanad',i:'link',t:'Microbial Biobank',deck:{d:'decks/sanad',n:7},lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',poster:'posters/sanad.webp',p:[['kfshrc','King Faisal Specialist Hospital & Research Centre'],['taibah','Taibah University']]},
  {n:'MadinahVax',f:'madinahvax',i:'vial',t:'Vaccine Discovery'},
  {n:'MAHARA',f:'mahara',i:'cap',t:'Digital Health and AI'},
  {n:'KFSH&RC-CTU',f:'kfshrc',i:'trial',t:'Clinical Trial Unit'},
- {n:'MADA',f:'mada',i:'data',t:'Madinah Advanced Diagnostics and Applications'}
+ {n:'MADA',f:'mada',i:'data',t:'Madinah Advanced Diagnostics and Applications',p:[['kaust','King Abdullah University of Science and Technology'],['armed-forces','Prince Sultan Armed Forces Hospital'],['taibah','Taibah University'],['kfshrc','King Faisal Specialist Hospital & Research Centre'],['health-cluster','Madinah Health Cluster']],poster:'posters/mada.webp',presTitle:'Presentations',pres:[{title:'MADA: New Diagnostics and Applications, Made in Madinah',lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',deck:{d:'decks/mada-overview',n:5}},{title:'Multiplex RT-PCR for respiratory viruses (Influenza A/B, RSV, SARS-CoV-2)',lead:'Dr Faisal Al-Maliki, Taibah University',deck:{d:'decks/mada-resp',n:5}},{title:'Multiplex PCR assay for rapid mould identification',lead:'Dr Aiah Khateb, Taibah University'},{title:'RSV rapid diagnostic test (lateral flow assay)',lead:'Prof Stefan Arold, KAUST'},{title:'New polymer (PTS-Tris)',lead:'Dr Abdulrahman Essa, Prince Sultan Armed Forces Hospital-Madinah'}]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Partner logos: slot 1 = King Faisal Specialist Hospital & Research Centre (lead). Put an <img> inside each .p when logos arrive. */
@@ -247,7 +247,7 @@ const open=k=>{const t=themes[k];last=document.activeElement;
  document.getElementById('ovt').classList.toggle('many',!!(t.p&&t.p.length));document.getElementById('ovt').innerHTML=`<span class="vh">${esc(t.n)}</span><img class="tl" src="logos/${t.f}.webp" alt="">`+(t.p&&t.p.length?`<span class="sep" aria-hidden="true"></span><span class="pl">${t.p.map(([f,n])=>`<img src="logos/${f}.webp" alt="${esc(n)}">`).join('')}</span>`:'');
  const pe=document.getElementById('poster');pe.classList.toggle('pimg',!!t.poster);
  if(t.poster){pe.innerHTML=`<a href="${t.poster}" target="_blank" rel="noopener" aria-label="Open the ${esc(t.n)} poster full size"><img src="${t.poster}" width="1600" height="2057" alt="${esc(t.n)} poster: ${esc(t.t)}"></a>`}else pe.innerHTML=`<svg viewBox="0 0 34 34" width="56" height="56" aria-hidden="true">${icons[t.i]}</svg><div><h4>${esc(t.n)}</h4><p>${esc(t.t)}</p></div><p>MIDRC · Madinah Infectious Diseases Research Consortium</p>`;
- const pres=t.pres||[{title:t.n+' '+t.t,lead:t.lead,deck:t.deck}];
+ const pres=t.pres||[{title:t.n+' '+t.t,lead:t.lead,deck:t.deck}];document.getElementById('presh').textContent=t.presTitle||(pres.length>1?'Presentations':'Presentation');
  sl.innerHTML=pres.map((p,i)=>`<div class="slide one"><h5>${esc(p.title)}</h5><p>${p.lead?'Led by '+esc(p.lead):'Presentation'}</p>`+(p.deck?`<button class="btn dvopen" type="button" data-i="${i}">View presentation</button>`:`<span class="btn ghost" aria-disabled="true">Coming soon</span>`)+`</div>`).join('');
  sl.scrollLeft=0;ov.classList.add('on');document.body.style.overflow='hidden';document.getElementById('x').focus();
  try{history.replaceState(null,'','#'+t.n.toLowerCase())}catch(e){}};
