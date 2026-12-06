@@ -137,7 +137,7 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
     <a class="btn contact" id="contactBtn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAAAjSeTtUMFJLU1pETzhJWkNBQVg2OTc2Q042SDQwRi4u" target="_blank" rel="noopener">Contact MIDRC</a>
   </section>
 
-  <footer><img class="ftimg" src="logos/footer.webp" width="1384" height="208" alt="Strategic partners: Council of Universities' Affairs, Research, Development & Innovation Authority, Saudi NIH. Sponsors: UBT, Arab National Bank, Florina"><p>MIDRC · Taibah University booth · 9–10 December 2026</p></footer>
+  <footer><img class="ftimg" src="logos/footer.webp?v=2" width="1384" height="208" alt="Strategic partners: Council of Universities' Affairs, Research, Development & Innovation Authority, Saudi NIH. Sponsors: UBT, Arab National Bank, Florina"><p>MIDRC · Taibah University booth · 9–10 December 2026</p></footer>
 </div>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
@@ -223,8 +223,8 @@ const partners=[
  {n:'Fakeeh Care Group',f:'fakeeh'},
  {n:'Madinah Health Cluster',f:'health-cluster'},
  {n:'Al-Rayan National Colleges',f:'al-rayan'}];
-document.getElementById('partners').innerHTML=partners.map(p=>`<div class="pw${p.c?' lead':''}"><div class="p">${p.f?`<img src="logos/${p.f}.webp" alt="${esc(p.n)}" style="--k:${LK[p.f]||1}">`:`<span role="img" aria-label="${esc(p.n)} logo">${esc(p.s)}</span>`}</div>${p.c?`<div class="cap">${p.c}</div>`:''}</div>`).join('');
-document.getElementById('themes').innerHTML=themes.map((t,k)=>`<button class="tile" data-k="${k}"><span class="tl">${t.f?`<img src="logos/${t.f}.webp" alt="">`:`<svg viewBox="0 0 34 34" aria-hidden="true">${icons[t.i]}</svg>`}</span><span class="tn"><b>${esc(t.n)}</b><small>${esc(t.t)}</small></span></button>`).join('');
+document.getElementById('partners').innerHTML=partners.map(p=>`<div class="pw${p.c?' lead':''}"><div class="p">${p.f?`<img src="logos/${p.f}.webp?v=2" alt="${esc(p.n)}" style="--k:${LK[p.f]||1}">`:`<span role="img" aria-label="${esc(p.n)} logo">${esc(p.s)}</span>`}</div>${p.c?`<div class="cap">${p.c}</div>`:''}</div>`).join('');
+document.getElementById('themes').innerHTML=themes.map((t,k)=>`<button class="tile" data-k="${k}"><span class="tl">${t.f?`<img src="logos/${t.f}.webp?v=2" alt="">`:`<svg viewBox="0 0 34 34" aria-hidden="true">${icons[t.i]}</svg>`}</span><span class="tn"><b>${esc(t.n)}</b><small>${esc(t.t)}</small></span></button>`).join('');
 
 /* Shrink each title line until it fits on one line. */
 /* Optical balance: each title line is sized so both lines span the same width (92% of the card). */
@@ -245,7 +245,7 @@ if(document.fonts){document.fonts.ready.then(fitAll);document.fonts.addEventList
 
 const ov=document.getElementById('ov'),sl=document.getElementById('slides');let last=null;
 const open=k=>{const t=themes[k];last=document.activeElement;
- document.getElementById('ovt').classList.toggle('many',!!(t.p&&t.p.length));document.getElementById('ovt').innerHTML=`<span class="vh">${esc(t.n)}</span><img class="tl" src="logos/${t.f}.webp" alt="">`+(t.p&&t.p.length?`<span class="sep" aria-hidden="true"></span><span class="pl">${t.p.map(([f,n])=>`<img src="logos/${f}.webp" alt="${esc(n)}" style="--k:${LK[f]||1}">`).join('')}</span>`:'');
+ document.getElementById('ovt').classList.toggle('many',!!(t.p&&t.p.length));document.getElementById('ovt').innerHTML=`<span class="vh">${esc(t.n)}</span><img class="tl" src="logos/${t.f}.webp?v=2" alt="">`+(t.p&&t.p.length?`<span class="sep" aria-hidden="true"></span><span class="pl">${t.p.map(([f,n])=>`<img src="logos/${f}.webp?v=2" alt="${esc(n)}" style="--k:${LK[f]||1}">`).join('')}</span>`:'');
  const pe=document.getElementById('poster');pe.classList.toggle('pimg',!!t.poster);
  if(t.poster){pe.innerHTML=`<a href="${t.poster}" target="_blank" rel="noopener" aria-label="Open the ${esc(t.n)} poster full size"><img src="${t.poster}" width="1600" height="2057" alt="${esc(t.n)} poster: ${esc(t.t)}"></a>`}else pe.innerHTML=`<svg viewBox="0 0 34 34" width="56" height="56" aria-hidden="true">${icons[t.i]}</svg><div><h4>${esc(t.n)}</h4><p>${esc(t.t)}</p></div><p>MIDRC · Madinah Infectious Diseases Research Consortium</p>`;
  const pres=t.pres||[{title:t.n+' '+t.t,lead:t.lead,deck:t.deck}];document.getElementById('presh').textContent=t.presTitle||(pres.length>1?'Presentations':'Presentation');
