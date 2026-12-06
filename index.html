@@ -47,7 +47,7 @@ footer p{margin:0}
 .partners .pw{grid-column:span 2}.partners .pw.lead:nth-child(1){grid-column:2/span 2}.partners .pw.lead:nth-child(2){grid-column:4/span 2}
 .btn.contact{display:flex;width:100%;min-height:52px;font-size:17px}
 .pw{display:grid;gap:4px;align-content:start}
-.p{aspect-ratio:1.7;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px 12px;overflow:hidden}.p img{max-width:80%;max-height:78%;object-fit:contain}.p span{font-size:10px;font-weight:600;color:var(--brown);text-align:center;line-height:1.2}.p:has(span){border:1px dashed var(--brown);background:var(--card)}
+.p{aspect-ratio:1.7;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:10px 12px;overflow:hidden}.p img{max-width:calc(100% * var(--k,1));max-height:calc(100% * var(--k,1));object-fit:contain}.p span{font-size:10px;font-weight:600;color:var(--brown);text-align:center;line-height:1.2}.p:has(span){border:1px dashed var(--brown);background:var(--card)}
 .pw.lead .p{border:1.5px solid var(--gold)}
 .cap{font-size:11px;font-weight:600;color:var(--green);text-align:center;letter-spacing:.02em}
 .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -83,8 +83,8 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
 .ovh .tl{height:64px;width:auto;max-width:46%;object-fit:contain}
 .ovh .sep{width:1px;align-self:stretch;background:#e4dccb;margin:4px 0}
 .ovh .pl{display:flex;align-items:center;gap:10px;min-width:0}
-.ovh .hl.many{flex-wrap:wrap;row-gap:8px}.ovh .hl.many .sep{display:none}.ovh .hl.many .tl{margin:0 auto;transform:translateX(28px);max-width:70%}.ovh .hl.many .pl{flex-basis:100%;justify-content:space-evenly;gap:6px}.ovh .hl.many .pl img{height:38px;max-width:18%}.ovh .hl.many .pl img:first-child:nth-last-child(-n+3),.ovh .hl.many .pl img:first-child:nth-last-child(-n+3)~img{height:44px;max-width:36%}
-.ovh .pl img{height:46px;width:auto;max-width:100px;object-fit:contain}
+.ovh .hl.many{flex-wrap:wrap;row-gap:8px}.ovh .hl.many .sep{display:none}.ovh .hl.many .tl{margin:0 auto;transform:translateX(28px);max-width:70%}.ovh .hl.many .pl{flex-basis:100%;justify-content:center;flex-wrap:wrap;gap:8px 10px;padding:0 4px}.ovh .hl.many .pl img{height:calc(38px * var(--k,1));max-width:none}.ovh .hl.many .pl img:first-child:nth-last-child(n+5),.ovh .hl.many .pl img:first-child:nth-last-child(n+5)~img{height:calc(33px * var(--k,1))}.ovh .hl.many .pl img:first-child:nth-last-child(-n+3),.ovh .hl.many .pl img:first-child:nth-last-child(-n+3)~img{height:calc(46px * var(--k,1))}
+.ovh .pl img{height:calc(46px * var(--k,1));width:auto;max-width:calc(100px * var(--k,1));object-fit:contain}
 .ovh .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ovh h3{font-size:20px;flex:1}
 .x{appearance:none;border:0;background:rgba(29,74,59,.08);color:var(--green);flex:none;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
@@ -206,13 +206,14 @@ const icons={
 const themes=[
  {n:'MANAR',f:'manar',i:'shield',t:'One Health Surveillance',p:[['health-cluster','Madinah Health Cluster'],['kfshrc','King Faisal Specialist Hospital & Research Centre'],['fakeeh','Fakeeh Care Group'],['national-guard','Prince Mohammed bin Abdulaziz Hospital (Ministry of National Guard Health Affairs)'],['armed-forces','Prince Sultan Armed Forces Hospital']],poster:'posters/manar.webp',pres:[{title:'MANAR AI-Powered Surveillance Platform',lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',deck:{d:'decks/manar-platform',n:5}},{title:'MANAR AMR Surveillance',lead:'Dr Jawharah Alhazmi, Madinah Health Cluster',deck:{d:'decks/manar-amr',n:4}},{title:'MANAR Viral Respiratory Surveillance',lead:'Dr Adel Al Harbi, Madinah Regional Laboratory, Madinah Health Cluster',deck:{d:'decks/manar-resp',n:4}}]},
  {n:'SANAD',f:'sanad',i:'link',t:'Microbial Biobank',deck:{d:'decks/sanad',n:7},lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',pres:[{title:'SANAD Microbial Biobank',lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',deck:{d:'decks/sanad',n:7},demo:'videos/sanad-demo.mp4'}],poster:'posters/sanad.webp',p:[['kfshrc','King Faisal Specialist Hospital & Research Centre'],['taibah','Taibah University']]},
- {n:'MadinahVax',f:'madinahvax',i:'vial',t:'Vaccine Discovery'},
+ {n:'MadinahVax',f:'madinahvax',i:'vial',t:'Vaccine Discovery',p:[['kfshrc','King Faisal Specialist Hospital & Research Centre'],['taibah','Taibah University']],poster:'posters/madinahvax.webp',presTitle:'Presentations',pres:[{title:'A Universal Multi-Epitope Vaccine against SARS-CoV-2 and Influenza A/B',lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',deck:{d:'decks/madinahvax-universal',n:9}},{title:'A Self-Assembling Peptide Vaccine Against Dengue',lead:'Dr Ahmed Mahmoud, Taibah University',deck:{d:'decks/madinahvax-dengue',n:5}},{title:'A Heterologous Gardasil Prime and MG1-E6E7 Boost for HPV-Associated Cancers',lead:'Dr Almohanad AlKayyal, University of Tabuk',deck:{d:'decks/madinahvax-hpv',n:7}}]},
  {n:'MAHARA',f:'mahara',i:'cap',t:'Digital Health and AI',p:[['kfshrc','King Faisal Specialist Hospital & Research Centre'],['armed-forces','Prince Sultan Armed Forces Hospital'],['fakeeh','Fakeeh Care Group'],['taibah','Taibah University']],poster:'posters/mahara.webp',pres:[{title:'BCChampion: a tool for blood culture stewardship',lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',deck:{d:'decks/mahara-bcc',n:9},demo:'videos/bcchampion-demo.mp4'}]},
  {n:'KFSH&RC-CTU',f:'kfshrc',i:'trial',t:'Clinical Trial Unit'},
  {n:'MADA',f:'mada',i:'data',t:'Madinah Advanced Diagnostics and Applications',p:[['kaust','King Abdullah University of Science and Technology'],['armed-forces','Prince Sultan Armed Forces Hospital'],['taibah','Taibah University'],['kfshrc','King Faisal Specialist Hospital & Research Centre'],['health-cluster','Madinah Health Cluster']],poster:'posters/mada.webp',presTitle:'Presentations',pres:[{title:'MADA: New Diagnostics and Applications, Made in Madinah',lead:'Dr Tamir Abdelrahman, KFSH&RC-Madinah',deck:{d:'decks/mada-overview',n:5}},{title:'Multiplex RT-PCR for respiratory viruses (Influenza A/B, RSV, SARS-CoV-2)',lead:'Dr Faisal Al-Maliki, Taibah University',deck:{d:'decks/mada-resp',n:5}},{title:'Multiplex PCR assay for rapid mould identification',lead:'Dr Aiah Khateb, Taibah University'},{title:'RSV rapid diagnostic test (lateral flow assay)',lead:'Prof Stefan Arold, KAUST'},{title:'New polymer (PTS-Tris)',lead:'Dr Abdulrahman Essa, Prince Sultan Armed Forces Hospital-Madinah'}]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Partner logos: slot 1 = King Faisal Specialist Hospital & Research Centre (lead). Put an <img> inside each .p when logos arrive. */
+const LK={"kfshrc":1.0,"taibah":0.998,"national-guard":0.806,"armed-forces":1.0,"kaust":1.0,"fakeeh":0.957,"health-cluster":1.0,"al-rayan":0.997};
 const partners=[
  {n:'King Faisal Specialist Hospital & Research Centre',f:'kfshrc',c:'Lead'},
  {n:'Taibah University',f:'taibah',c:'Co-lead'},
@@ -222,7 +223,7 @@ const partners=[
  {n:'Fakeeh Care Group',f:'fakeeh'},
  {n:'Madinah Health Cluster',f:'health-cluster'},
  {n:'Al-Rayan National Colleges',f:'al-rayan'}];
-document.getElementById('partners').innerHTML=partners.map(p=>`<div class="pw${p.c?' lead':''}"><div class="p">${p.f?`<img src="logos/${p.f}.webp" alt="${esc(p.n)}">`:`<span role="img" aria-label="${esc(p.n)} logo">${esc(p.s)}</span>`}</div>${p.c?`<div class="cap">${p.c}</div>`:''}</div>`).join('');
+document.getElementById('partners').innerHTML=partners.map(p=>`<div class="pw${p.c?' lead':''}"><div class="p">${p.f?`<img src="logos/${p.f}.webp" alt="${esc(p.n)}" style="--k:${LK[p.f]||1}">`:`<span role="img" aria-label="${esc(p.n)} logo">${esc(p.s)}</span>`}</div>${p.c?`<div class="cap">${p.c}</div>`:''}</div>`).join('');
 document.getElementById('themes').innerHTML=themes.map((t,k)=>`<button class="tile" data-k="${k}"><span class="tl">${t.f?`<img src="logos/${t.f}.webp" alt="">`:`<svg viewBox="0 0 34 34" aria-hidden="true">${icons[t.i]}</svg>`}</span><span class="tn"><b>${esc(t.n)}</b><small>${esc(t.t)}</small></span></button>`).join('');
 
 /* Shrink each title line until it fits on one line. */
@@ -244,7 +245,7 @@ if(document.fonts){document.fonts.ready.then(fitAll);document.fonts.addEventList
 
 const ov=document.getElementById('ov'),sl=document.getElementById('slides');let last=null;
 const open=k=>{const t=themes[k];last=document.activeElement;
- document.getElementById('ovt').classList.toggle('many',!!(t.p&&t.p.length));document.getElementById('ovt').innerHTML=`<span class="vh">${esc(t.n)}</span><img class="tl" src="logos/${t.f}.webp" alt="">`+(t.p&&t.p.length?`<span class="sep" aria-hidden="true"></span><span class="pl">${t.p.map(([f,n])=>`<img src="logos/${f}.webp" alt="${esc(n)}">`).join('')}</span>`:'');
+ document.getElementById('ovt').classList.toggle('many',!!(t.p&&t.p.length));document.getElementById('ovt').innerHTML=`<span class="vh">${esc(t.n)}</span><img class="tl" src="logos/${t.f}.webp" alt="">`+(t.p&&t.p.length?`<span class="sep" aria-hidden="true"></span><span class="pl">${t.p.map(([f,n])=>`<img src="logos/${f}.webp" alt="${esc(n)}" style="--k:${LK[f]||1}">`).join('')}</span>`:'');
  const pe=document.getElementById('poster');pe.classList.toggle('pimg',!!t.poster);
  if(t.poster){pe.innerHTML=`<a href="${t.poster}" target="_blank" rel="noopener" aria-label="Open the ${esc(t.n)} poster full size"><img src="${t.poster}" width="1600" height="2057" alt="${esc(t.n)} poster: ${esc(t.t)}"></a>`}else pe.innerHTML=`<svg viewBox="0 0 34 34" width="56" height="56" aria-hidden="true">${icons[t.i]}</svg><div><h4>${esc(t.n)}</h4><p>${esc(t.t)}</p></div><p>MIDRC · Madinah Infectious Diseases Research Consortium</p>`;
  const pres=t.pres||[{title:t.n+' '+t.t,lead:t.lead,deck:t.deck}];document.getElementById('presh').textContent=t.presTitle||(pres.length>1?'Presentations':'Presentation');
