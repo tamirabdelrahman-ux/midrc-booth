@@ -119,7 +119,7 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
     <div class="card intro">
       <p class="ar fit" lang="ar" dir="rtl">تحالف المدينة المنورة لأبحاث الأمراض المعدية</p>
       <h1 class="fit">Madinah Infectious Diseases Research Consortium</h1>
-      <div class="row"><button class="btn ghost sm" id="moreBtn">Read more</button></div>
+      <div class="row"><a class="btn ghost sm" id="moreBtn" href="about.html">Read more</a></div>
     </div>
   </section>
 
@@ -150,45 +150,6 @@ footer{margin-top:30px;text-align:center;font-size:13px;color:#8a7a5c}
     </div>
   </div>
 </div>
-
-
-<div class="ov" id="ab" role="dialog" aria-modal="true" aria-labelledby="abt">
-  <div class="ovh"><h3 id="abt">About MIDRC</h3><button class="x" id="abx" aria-label="Close">×</button></div>
-  <div class="ovb"><article class="about">
-    <p class="ar" lang="ar" dir="rtl">تحالف المدينة المنورة لأبحاث الأمراض المعدية</p>
-    <p>The Madinah Infectious Diseases Research Consortium brings research centres, hospitals and health facilities in the Madinah region together to share expertise, build research partnerships and strengthen healthcare in infectious disease, in line with Saudi Vision 2030 and the Health Sector Transformation Program.</p>
-    <h4>Mission</h4>
-    <p>To foster interdisciplinary collaboration and innovation in infectious disease research — reducing the burden of infection, improving public health and serving the community.</p>
-    <h4>Vision</h4>
-    <p>A world where infectious diseases are effectively managed — through advanced diagnostic laboratories, research, policy and technology.</p>
-    <h4>Goals</h4>
-    <ul>
-      <li>Collaborative research on priority infectious disease questions</li>
-      <li>Stronger surveillance and early diagnosis</li>
-      <li>Tackling antimicrobial resistance</li>
-      <li>Training the next generation of researchers</li>
-      <li>Shaping health policy and securing sustainable funding</li>
-      <li>An internationally recognised research centre in Madinah</li>
-    </ul>
-    <h4>Partners</h4>
-    <ol>
-      <li>King Faisal Specialist Hospital &amp; Research Centre, Madinah <em>(lead institution)</em></li>
-      <li>Taibah University <em>(academic co-lead)</em></li>
-      <li>Madinah Health Cluster</li>
-      <li>Prince Mohammed bin Abdulaziz Hospital, Madinah</li>
-      <li>Prince Sultan Armed Forces Hospital, Madinah</li>
-      <li>King Abdullah University of Science and Technology</li>
-      <li>Fakeeh Care Group</li>
-      <li>Ministry of Health, Madinah branch</li>
-      <li>Al-Rayan National Colleges</li>
-    </ol>
-    <h4>How it works</h4>
-    <p>A steering committee with one vote per institution sets strategy and approves projects. Taibah University hosts the consortium's research laboratories.</p>
-    <p class="note">Draft text from the consortium agreement — replace with the approved briefing.</p>
-    <button class="btn" id="abBack" style="margin-top:12px">Back to home</button>
-  </article></div>
-</div>
-
 <div class="dv" id="dv" role="dialog" aria-modal="true" aria-labelledby="dvt">
   <div class="dvh"><button class="back" id="dvx" type="button">‹ <span id="dvb">Back</span></button><span id="dvt"></span></div>
   <div class="dvs" id="dvs"></div>
@@ -281,15 +242,6 @@ document.getElementById('x').addEventListener('click',close);
 const step=d=>{const w=sl.firstElementChild?sl.firstElementChild.getBoundingClientRect().width+10:300;sl.scrollBy({left:d*w,behavior:'smooth'})};
 document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 const h=location.hash.slice(1);const hk=themes.findIndex(t=>t.n.toLowerCase()===h);if(hk>=0)open(hk);
-
-const ab=document.getElementById('ab');let abLast=null;
-const abOpen=()=>{abLast=document.activeElement;ab.classList.add('on');ab.querySelector('.ovb').scrollTop=0;document.body.style.overflow='hidden';document.getElementById('abx').focus();try{history.replaceState(null,'','#about')}catch(e){}};
-const abClose=()=>{ab.classList.remove('on');document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}abLast&&abLast.focus()};
-document.getElementById('moreBtn').addEventListener('click',abOpen);
-if(location.hash==='#about')abOpen();
-document.getElementById('abx').addEventListener('click',abClose);
-document.getElementById('abBack').addEventListener('click',abClose);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ab.classList.contains('on'))abClose()});
 
 const dv=document.getElementById('dv'),dvs=document.getElementById('dvs');
 let dvLast=null;const dvOpen=(t,p)=>{document.getElementById('dvt').textContent=p.title;document.getElementById('dvb').textContent='Back to '+t.n;t={n:t.n,deck:p.deck};
